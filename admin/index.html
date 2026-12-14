@@ -1,1 +1,33 @@
-start
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A-Z Admin</title>
+<meta name="description" content="A to Z Delivery Admin">
+<meta name="theme-color" content="#064e3b">
+<style>
+html,body{margin:0;height:100%;background:#064e3b;overflow:hidden;font-family:"Noto Sans Telugu",system-ui,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#f6f8f4}
+#cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#10b981,#065f46 55%,#022c22);color:#fff;transition:opacity .4s;z-index:2}
+#cover i{font-style:normal;width:104px;height:104px;border-radius:30px;background:linear-gradient(135deg,#fde68a,#d4af37);color:#3b2a00;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+#cover b{font-size:26px;margin-top:16px}#cover span{font-size:13px;opacity:.85;margin-top:4px}
+</style>
+</head>
+<body>
+<div id="cover"><i>A–Z</i><b>A-Z Admin</b><span>నిర్వహణ ప్యానెల్</span></div>
+<iframe id="app" title="A to Z Delivery" allow="geolocation *; microphone *; clipboard-read *; clipboard-write *; autoplay *; fullscreen *"></iframe>
+<script>
+// ▼ Apps Script Web App link (Deploy → "New version" keeps this link the same). Change only if your link changes.
+var APP_URL = "https://script.google.com/macros/s/AKfycbxfVM8NP_aWou1XeTVaCUA6eGPmo7PlNoIGcLyT9WzqUGeCmJPnneSNZt3MXgM4UePq/exec";
+// Inside this page Google's "created by a Google Apps Script user" bar is not shown.
+var q = location.search.replace(/^\?/, "").split("&").filter(function (x) { return x && !/^open=/.test(x); }).join("&");
+if (/[?&]open=browser/.test(location.search)) location.replace(APP_URL + "?page=admin");   // fallback: open without the frame
+var f = document.getElementById("app");
+f.src = APP_URL + "?page=admin";
+function hideCover() { var c = document.getElementById("cover"); if (!c) return; c.style.opacity = "0"; setTimeout(function () { if (c.parentNode) c.remove(); }, 450); }
+f.addEventListener("load", function () { setTimeout(hideCover, 700); });
+setTimeout(hideCover, 9000);
+</script>
+</body>
+</html>
