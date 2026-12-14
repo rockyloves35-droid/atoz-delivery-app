@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A-Z ఫ్రెండ్ డెమో</title>
+<meta name="claude:search" content="A to Z Delivery యాప్ కోసం షాపింగ్ ఫ్రెండ్ డెమో. సరుకులు కార్ట్‌లో వేస్తే చిన్న బుట్ట బొమ్మ తెలుగులో తర్వాత ఏం కావాలో సూచిస్తుంది, గొంతుతో చెప్తుంది. గొంతు ఆపటం, ఈరోజు ఫ్రెండ్ వద్దనటం, మరుసటి రోజు దానంతట అదే ఆన్ అవ్వటం టెస్ట్ చేయొచ్చు.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3faf9,#0c1716);--card:light-dark(#fff,#14221f);--ink:light-dark(#0f172a,#e6f2ef);--mut:light-dark(#5b6b78,#9fb3ae);--line:light-dark(#e2e8f0,#24403a);--deep:#0f5d55;--leaf:#0f766e;--gold:#f6c445;--soft:light-dark(#e6f4f2,#183531)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Noto Sans Telugu',system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(135deg,var(--deep),var(--leaf));color:#fff;padding:20px 16px 18px}
+header h1{margin:0;font-size:24px;line-height:1.2}
+header p{margin:4px 0 0;font-size:13.5px;opacity:.9}
+.stat{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.stat span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+</style>
+<header>
+  <h1>🧺 A-Z ఫ్రెండ్ — డెమో</h1>
+  <p>సరుకులు వేయండి — ఫ్రెండ్ తర్వాత ఏం కావాలో చెప్తుంది. గొంతు ఆపి, “రేపు” బటన్‌తో మళ్లీ ఆన్ అవుతుందో చూడండి.</p>
+  <div class="stat" id="stat"></div>
+</header>
+
+<style>
+.test{max-width:720px;margin:14px auto 0;padding:0 14px}
+.test div{background:var(--card);border:1.5px dashed var(--gold);border-radius:16px;padding:12px}
+.test b{font-size:14px}
+.test .r{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.test button{border:0;border-radius:12px;padding:10px 12px;min-height:44px;font-weight:800;background:#fff7e0;color:#7c5a00}
+.test small{display:block;color:var(--mut);font-size:12.5px;margin-top:6px}
+</style>
+<section class="test"><div>
+  <b>🧪 టెస్ట్ బటన్లు</b>
+  <div class="r">
+    <button type="button" id="tNext">➡️ రేపు ఉదయం అయినట్టు చేయి</button>
+    <button type="button" id="tReset">↺ మొదటి నుంచి</button>
+    <button type="button" id="tVoice">🔊 గొంతు టెస్ట్</button>
+  </div>
+  <small id="vInfo" style="font-weight:700;color:var(--ink)"></small>
+  <small>ఫ్రెండ్ బుట్ట (కింద కుడి వైపు) నొక్కితే మెనూ: 🔇 గొంతు ఆపు · 🙈 ఈరోజు ఫ్రెండ్ వద్దు. ఏది ఆపినా మరుసటి రోజు దానంతట అదే ఆన్ అవుతుంది.</small>
+</div></section>
+
+<style>
+main{max-width:720px;margin:0 auto;padding:14px 14px 150px}
+h2{font-size:17px;margin:12px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.it .e{font-size:34px;line-height:1}
+.it b{font-size:15px}
+.it small{color:var(--mut);font-size:12.5px}
+.it .tag{align-self:flex-start;background:#dcfce7;color:#166534;border-radius:999px;font-size:11.5px;font-weight:800;padding:1px 8px}
+.it .row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto}
+.it .p{font-weight:900}
+.add{border:0;border-radius:10px;background:var(--deep);color:#fff;font-weight:800;padding:8px 12px;min-height:40px}
+.add.in{background:var(--soft);color:var(--deep)}
+.cartbar{position:fixed;left:12px;right:96px;bottom:14px;background:var(--deep);color:#fff;border-radius:16px;padding:12px 14px;font-weight:800;display:none;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+</style>
+<main>
+  <h2>🥬 ఈరోజు సరుకులు <small style="font-weight:500;color:var(--mut);font-size:12.5px">(డెమో — మన మెనూ నుంచి కొన్ని)</small></h2>
+  <div class="grid" id="grid"></div>
+</main>
+<div class="cartbar" id="cartbar"><span id="cartTxt"></span><span>కార్ట్ →</span></div>
+
+<style>
+#fr{position:fixed;right:14px;bottom:14px;width:68px;height:68px;border-radius:50%;border:0;background:var(--gold);font-size:34px;box-shadow:0 10px 24px rgba(0,0,0,.28);z-index:20}
+#fr .m{position:absolute;right:-2px;top:-2px;background:#fff;border-radius:50%;font-size:14px;width:24px;height:24px;line-height:24px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+#fr.hid{display:none}
+#bub{position:fixed;right:14px;bottom:94px;width:min(330px,calc(100vw - 28px));background:var(--card);border:1.5px solid var(--line);border-radius:18px 18px 4px 18px;padding:12px 14px;box-shadow:0 16px 34px rgba(0,0,0,.22);z-index:21;display:none}
+#bub p{margin:0;font-weight:700;font-size:15px;line-height:1.55}
+#bub .r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#bub .r button{border:0;border-radius:10px;padding:9px 12px;min-height:42px;font-weight:800}
+#bub .y{background:var(--deep);color:#fff;flex:1}
+#bub .n{background:var(--soft);color:var(--deep)}
+#bub .x{position:absolute;right:6px;top:4px;border:0;background:none;color:var(--mut);font-size:18px;width:36px;height:36px}
+#menu{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:flex-end;justify-content:center;z-index:30}
+#menu>div{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px 22px}
+#menu h3{margin:0 0 4px;font-size:18px}
+#menu p{margin:0 0 12px;color:var(--mut);font-size:13.5px}
+#menu .o{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:14px;padding:12px;margin-bottom:8px;min-height:56px}
+#menu .o b{display:block;font-size:15px}
+#menu .o small{color:var(--mut);font-size:12.5px}
+#menu .o span{font-size:24px}
+#menu .on{border-color:var(--leaf);background:var(--soft)}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#0f172a;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;display:none;z-index:40;max-width:92vw;text-align:center}
+</style>
+<button id="fr" type="button" aria-label="A-Z ఫ్రెండ్">🧺<span class="m" id="frM">🔊</span></button>
+<div id="bub" role="status"><button class="x" type="button" id="bubX" aria-label="మూసేయి">×</button><p id="bubT"></p><div class="r" id="bubR"></div></div>
+<div id="menu"><div>
+  <h3>🧺 A-Z ఫ్రెండ్</h3>
+  <p>ఏది ఆపినా — రేపు ఉదయం మళ్లీ దానంతట అదే ఆన్ అవుతుంది.</p>
+  <button class="o" type="button" id="oVoice"><span>🔊</span><div><b id="oVoiceB"></b><small>సూచనలు కనిపిస్తాయి, కానీ మాట్లాడదు</small></div></button>
+  <button class="o" type="button" id="oHide"><span>🙈</span><div><b>ఈరోజు ఫ్రెండ్ వద్దు</b><small>బుట్ట బొమ్మ, సూచనలు ఈరోజంతా రావు</small></div></button>
+  <button class="o" type="button" id="oClose"><span>✓</span><div><b>సరే, మూసేయి</b></div></button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const ITEMS = [
+  {id:'tom', e:'🍅', n:'తాజా టమాటాలు', u:'1 kg', p:40, fresh:true},
+  {id:'kot', e:'🌿', n:'కొత్తిమీర కట్ట', u:'1 కట్ట', p:15},
+  {id:'mir', e:'🌶️', n:'నాటు పచ్చిమిర్చి', u:'250 g', p:23},
+  {id:'gon', e:'🍃', n:'నాటు గోంగూర కట్ట', u:'1 కట్ట', p:12, fresh:true},
+  {id:'dal', e:'🫘', n:'కందిపప్పు', u:'1 kg', p:150},
+  {id:'vel', e:'🧄', n:'వెల్లుల్లి పాయలు', u:'250 g', p:60},
+  {id:'mlk', e:'🥛', n:'టోన్డ్ పాలు', u:'500 ml', p:29},
+  {id:'brd', e:'🍞', n:'మిల్క్ బ్రెడ్', u:'400 g', p:40},
+  {id:'egg', e:'🥚', n:'తాజా గుడ్లు', u:'6 గుడ్లు', p:42},
+  {id:'bir', e:'🍗', n:'చికెన్ బిర్యానీ', u:'1 ప్యాక్', p:140},
+  {id:'thm', e:'🥤', n:'థమ్స్ అప్', u:'750 ml', p:42},
+  {id:'pst', e:'🪥', n:'కోల్గేట్ టూత్ పేస్ట్', u:'200 g', p:130}
+];
+const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+// what goes together (later: learned from our own orders)
+const PAIR = {
+  tom:{w:'టమాటా పప్పుకా? 😊', ids:['kot','mir']},
+  gon:{w:'గోంగూర పప్పు చేస్తారా? ఈరోజు గోంగూర చాలా ఫ్రెష్ 🌱', ids:['dal','vel']},
+  bir:{w:'బిర్యానీతో చల్లగా ఒకటి? 😋', ids:['thm']},
+  mlk:{w:'ఉదయం టిఫిన్‌కి కూడానా?', ids:['brd','egg']},
+  brd:{w:'బ్రెడ్‌తో ఆమ్లెట్ వేసుకుంటారా?', ids:['egg']},
+  dal:{w:'పప్పుకి తాలింపు సరుకులు ఉన్నాయా?', ids:['vel','mir']}
+};
+const MAX_TIPS = 3;      // never more than 3 suggestions a day — a friend, not a salesman
+
+// ---------- the day + saved state ----------
+let dayOff = 0;          // test only: "➡️ రేపు"
+function today() { const d = new Date(Date.now() + dayOff * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function dayLabel() { const d = new Date(Date.now() + dayOff * 864e5); return d.getDate() + ' ' + ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జులై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'][d.getMonth()]; }
+const KEY = 'az_friend_v1';
+let S = {};
+function load() { try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { S = {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function newDay() {      // every new day the friend is back: voice on, visible, fresh tips
+  if (S.day === today()) return false;
+  const had = S.day && (S.voice === false || S.hidden);
+  S = {day: today(), voice: true, hidden: false, tips: 0, said: [], no: []};
+  save(); return had;
+}
+let cart = {};
+
+// ---------- voice (Telugu) ----------
+let teVoice = null, voiceChecked = false;
+function pickVoice() { try { const v = speechSynthesis.getVoices(); teVoice = v.find(x => /te(-|_)IN/i.test(x.lang)) || v.find(x => /^te/i.test(x.lang)) || null; } catch (e) {} }
+try { speechSynthesis.onvoiceschanged = pickVoice; pickVoice(); } catch (e) {}
+function say(text) {
+  if (!S.voice || S.hidden) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text.replace(/[^ఀ-౿\w\s₹?.,!]/g, ' '));
+    u.lang = 'te-IN'; if (teVoice) u.voice = teVoice; u.rate = 0.95;
+    speechSynthesis.speak(u);
+    if (!voiceChecked) { voiceChecked = true; if (!teVoice) setTimeout(() => toast('ఈ ఫోన్‌లో తెలుగు గొంతు లేకపోతే ఇంగ్లీష్ యాసలో చదువుతుంది'), 400); }
+  } catch (e) {}
+}
+function hush() { try { speechSynthesis.cancel(); } catch (e) {} }
+
+// ---------- UI ----------
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 2600); }
+function stat() {
+  $('stat').innerHTML = ['📅 ఈరోజు: ' + dayLabel(), S.hidden ? '🙈 ఫ్రెండ్: ఈరోజు వద్దు' : '🧺 ఫ్రెండ్: ఉంది', S.voice ? '🔊 గొంతు: ఆన్' : '🔇 గొంతు: ఆఫ్', '💬 ఈరోజు సూచనలు: ' + S.tips + '/' + MAX_TIPS].map(x => '<span>' + x + '</span>').join('');
+  $('fr').classList.toggle('hid', !!S.hidden);
+  $('frM').textContent = S.voice ? '🔊' : '🔇';
+  $('oVoiceB').textContent = S.voice ? '🔇 గొంతు ఆపు' : '🔊 గొంతు మళ్లీ ఆన్ చేయి';
+  $('oVoice').classList.toggle('on', !S.voice);
+}
+function grid() {
+  $('grid').innerHTML = ITEMS.map(i => '<div class="it"><div class="e">' + i.e + '</div>' + (i.fresh ? '<span class="tag">✨ ఈరోజు తాజా</span>' : '') + '<b>' + i.n + '</b><small>' + i.u + '</small><div class="row"><span class="p">₹' + i.p + '</span><button type="button" class="add' + (cart[i.id] ? ' in' : '') + '" data-id="' + i.id + '">' + (cart[i.id] ? '✓ ' + cart[i.id] : '+ వేయి') + '</button></div></div>').join('');
+  const n = Object.values(cart).reduce((a, b) => a + b, 0), tot = Object.keys(cart).reduce((a, k) => a + byId[k].p * cart[k], 0);
+  $('cartbar').style.display = n ? 'flex' : 'none'; $('cartTxt').textContent = '🛒 ' + n + ' ఐటమ్స్ · ₹' + tot;
+}
+function bubble(text, buttons) {
+  if (S.hidden) return;
+  $('bubT').textContent = text;
+  $('bubR').innerHTML = (buttons || []).map((b, k) => '<button type="button" class="' + (b.yes ? 'y' : 'n') + '" data-k="' + k + '">' + b.t + '</button>').join('');
+  (buttons || []).forEach((b, k) => { $('bubR').querySelector('[data-k="' + k + '"]').onclick = () => { closeBub(); b.f && b.f(); }; });
+  $('bub').style.display = 'block'; say(text);
+}
+function closeBub() { $('bub').style.display = 'none'; hush(); }
+
+function suggest(id) {
+  const pr = PAIR[id]; if (!pr || S.hidden || S.tips >= MAX_TIPS) return;
+  if (S.said.indexOf(id) >= 0) return;
+  const need = pr.ids.filter(x => !cart[x] && S.no.indexOf(x) < 0); if (!need.length) return;
+  S.tips++; S.said.push(id); save(); stat();
+  const names = need.map(x => byId[x].n.replace(/^(తాజా|నాటు)\s/, '')).join(', ');
+  bubble(pr.w + ' ' + names + ' కూడా వేయనా?', [
+    {t:'✅ వేయి', yes:true, f:() => { need.forEach(x => cart[x] = (cart[x] || 0) + 1); grid(); toast('✅ ' + names + ' వేశాం'); }},
+    {t:'వద్దు', f:() => { need.forEach(x => S.no.push(x)); save(); }}
+  ]);
+}
+function greet(back) {
+  if (S.hidden) return;
+  const h = new Date().getHours(), hi = h < 12 ? 'శుభోదయం' : h < 17 ? 'నమస్తే' : 'శుభ సాయంత్రం';
+  bubble((back ? 'మళ్లీ వచ్చేశాను 😊 ' : '') + hi + '! ఈరోజు గోంగూర, టమాటా చాలా ఫ్రెష్‌గా వచ్చాయి 🌱', [{t:'సరే 👍', yes:true}]);
+}
+
+// ---------- events ----------
+document.addEventListener('click', e => {
+  const b = e.target.closest('.add'); if (!b) return;
+  const id = b.dataset.id; cart[id] = (cart[id] || 0) + 1; grid();
+  setTimeout(() => suggest(id), 250);
+});
+$('bubX').onclick = closeBub;
+$('fr').onclick = () => { closeBub(); stat(); $('menu').style.display = 'flex'; };
+$('oClose').onclick = () => { $('menu').style.display = 'none'; };
+$('menu').onclick = e => { if (e.target === $('menu')) $('menu').style.display = 'none'; };
+$('oVoice').onclick = () => { S.voice = !S.voice; save(); stat(); if (!S.voice) { hush(); toast('🔇 గొంతు ఆపాం — రేపు ఉదయం మళ్లీ ఆన్ అవుతుంది'); } else { say('సరే, మళ్లీ మాట్లాడతాను'); toast('🔊 గొంతు ఆన్'); } };
+$('oHide').onclick = () => { S.hidden = true; save(); hush(); $('menu').style.display = 'none'; closeBub(); stat(); toast('🙈 ఈరోజు ఫ్రెండ్ రాదు — రేపు ఉదయం మళ్లీ వస్తుంది'); };
+$('tNext').onclick = () => { dayOff++; const back = newDay(); stat(); toast('📅 ఇప్పుడు ' + dayLabel() + ' — కొత్త రోజు'); setTimeout(() => greet(back), 600); };
+$('tReset').onclick = () => { dayOff = 0; try { localStorage.removeItem(KEY); } catch (e) {} load(); newDay(); cart = {}; grid(); stat(); closeBub(); toast('↺ మొదటి నుంచి'); };
+
+function vInfo(){
+  const has = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  let n = 0; try { n = has ? speechSynthesis.getVoices().length : 0; } catch (e) {}
+  $('vInfo').textContent = !has ? '❌ ఈ పేజీ తెరిచిన చోట (యాప్ లోపల WebView) గొంతు సపోర్ట్ లేదు — Chrome లో తెరవండి'
+    : (teVoice ? '✅ తెలుగు గొంతు ఉంది (' + teVoice.name + ')' : '⚠️ గొంతు ఉంది కానీ తెలుగు వాయిస్ లేదు (మొత్తం ' + n + ' వాయిస్‌లు)');
+}
+$('tVoice').onclick = () => { pickVoice(); vInfo(); if (!('speechSynthesis' in window)) return; const was = S.voice; S.voice = true; say('నమస్తే, నేను మీ A to Z ఫ్రెండ్ ని'); S.voice = was; };
+try { speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', vInfo); } catch (e) {}
+load(); newDay(); grid(); stat(); vInfo();
+setTimeout(() => greet(false), 700);   // voice starts after the first tap (phones don't speak before you touch the screen)
+}
+</script>
+</body>
+</html>
