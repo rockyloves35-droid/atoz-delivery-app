@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A to Z Delivery — మీ కోసం ఒక కానుక</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tammudu+2:wght@400;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0b1a14;color:#fff;font-family:'Baloo Tammudu 2',sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.wrap{width:min(92vw,420px);padding:16px 0 28px}
+img{width:100%;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:block}
+.btns{display:flex;gap:10px;margin-top:16px}
+button,a.b{flex:1;border:0;border-radius:14px;padding:14px 10px;font:800 16px 'Baloo Tammudu 2',sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.sh{background:#22c55e;color:#052e16}.sv{background:#fff;color:#14532d}
+.app{display:block;margin-top:12px;background:transparent;color:#fcd34d;border:1.5px solid #fcd34d}
+.note{font-size:13px;color:#a7c4b5;text-align:center;margin-top:10px;line-height:1.5}
+.load{padding:80px 0;text-align:center;color:#a7c4b5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="out" class="load">మీ కార్డు తయారవుతోంది… ✨</div>
+  <div class="btns" id="btns" style="display:none">
+    <button class="sh" id="share" type="button">📲 షేర్ చేయండి</button>
+    <a class="b sv" id="save" download="AtoZ-Thank-You.jpg">📥 సేవ్ చేసుకోండి</a>
+  </div>
+  <a class="b app" href="https://play.google.com/store/apps/details?id=com.atoz35.delivery">🛒 A to Z Delivery యాప్</a>
+  <div class="note">A to Z Delivery · కొల్లూరు</div>
+</div>
+<script src="card-common.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), c = {n: (q.get("n") || "").slice(0, 40), l: Math.min(5, Math.max(1, Number(q.get("l")) || 1)), o: Number(q.get("o")) || 0, d: (q.get("d") || "").slice(0, 12), up: q.get("up") === "1"};
+  document.title = "A to Z — " + (c.n ? c.n + " గారికి " : "") + "ధన్యవాదాలు";
+  var img = new Image(); img.crossOrigin = "anonymous"; img.src = c.l + ".jpg";
+  var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("800 60px 'Baloo Tammudu 2'"), document.fonts.load("400 60px 'Great Vibes'")]) : Promise.resolve();
+  Promise.all([fonts, new Promise(function (ok, no) { img.onload = ok; img.onerror = no; })]).then(function () {
+    var cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920;
+    AZCard.draw(cv.getContext("2d"), img, c);
+    cv.toBlob(function (blob) {
+      var url = URL.createObjectURL(blob), out = document.getElementById("out");
+      out.className = ""; out.innerHTML = ""; var im = new Image(); im.src = url; im.alt = "A to Z థాంక్యూ కార్డు"; out.appendChild(im);
+      var sv = document.getElementById("save"); sv.href = url;
+      document.getElementById("btns").style.display = "flex";
+      var file = new File([blob], "AtoZ-Thank-You.jpg", {type: "image/jpeg"});
+      var sh = document.getElementById("share");
+      if (!(navigator.canShare && navigator.canShare({files: [file]}))) sh.style.display = "none";
+      sh.onclick = function () { navigator.share({files: [file]}).catch(function () {}); };
+    }, "image/jpeg", 0.9);
+  }).catch(function () { document.getElementById("out").textContent = "కార్డు లోడ్ కాలేదు — మళ్లీ తెరవండి 🙏"; });
+})();
+</script>
+</body>
+</html>
