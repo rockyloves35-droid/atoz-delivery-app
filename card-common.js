@@ -1,11 +1,12 @@
 /* A to Z thank-you card — one layout used by the app (animated) and by card.html (picture to share) */
 (function (g) {
   var L = {
-    1: {key: "WELCOME", te: "కొత్త స్నేహితులు", badge: "🌱", text: "#14532d", muted: "#57534e", accent: "#b45309", thank: "#a16207", ribbon: "#3f2d05", ribbonY: 1857, name: ["#92400e", "#d97706", "#facc15", "#b45309", "#78350f"], conf: ["#16a34a", "#f59e0b", "#facc15"]},
-    2: {key: "SILVER", te: "సిల్వర్ కస్టమర్", badge: "🥈", text: "#f8fafc", muted: "#cbd5e1", accent: "#e2e8f0", thank: "#e5e7eb", ribbon: "#1f2937", ribbonY: 1859, name: ["#9ca3af", "#ffffff", "#d1d5db", "#ffffff", "#9ca3af"], conf: ["#e5e7eb", "#ffffff", "#94a3b8"]},
-    3: {key: "GOLD", te: "గోల్డ్ కస్టమర్", badge: "🥇", text: "#fef3c7", muted: "#e7d9a6", accent: "#fcd34d", thank: "#fcd34d", ribbon: "#3f2d05", ribbonY: 1852, name: ["#b45309", "#fde68a", "#facc15", "#fff7d6", "#ca8a04"], conf: ["#facc15", "#fde68a", "#f59e0b"]},
-    4: {key: "DIAMOND", te: "డైమండ్ కస్టమర్", badge: "💎", text: "#e0f2fe", muted: "#93c5fd", accent: "#bae6fd", thank: "#bae6fd", ribbon: "#1e293b", ribbonY: 1834, name: ["#93c5fd", "#ffffff", "#a5f3fc", "#ffffff", "#60a5fa"], conf: ["#ffffff", "#a5f3fc", "#93c5fd"]},
-    5: {key: "LEGEND", te: "A to Z లెజెండ్", badge: "👑", text: "#fde68a", muted: "#a8a29e", accent: "#fbbf24", thank: "#fbbf24", ribbon: "#3f2d05", ribbonY: 1852, name: ["#a16207", "#fde68a", "#f59e0b", "#fffbeb", "#b45309"], conf: ["#fbbf24", "#fde68a", "#ffffff"]}
+    1: {key: "WELCOME", te: "బ్రాంజ్", badge: "★", text: "#14532d", muted: "#57534e", accent: "#b45309", thank: "#a16207", ribbon: "#3f2d05", ribbonY: 1857, name: ["#92400e", "#d97706", "#facc15", "#b45309", "#78350f"], conf: ["#16a34a", "#f59e0b", "#facc15"]},
+    2: {key: "SILVER", te: "సిల్వర్", badge: "★", text: "#f8fafc", muted: "#cbd5e1", accent: "#e2e8f0", thank: "#e5e7eb", ribbon: "#1f2937", ribbonY: 1859, name: ["#9ca3af", "#ffffff", "#d1d5db", "#ffffff", "#9ca3af"], conf: ["#e5e7eb", "#ffffff", "#94a3b8"]},
+    3: {key: "GOLD", te: "గోల్డ్", badge: "★", text: "#fef3c7", muted: "#e7d9a6", accent: "#fcd34d", thank: "#fcd34d", ribbon: "#3f2d05", ribbonY: 1852, name: ["#b45309", "#fde68a", "#facc15", "#fff7d6", "#ca8a04"], conf: ["#facc15", "#fde68a", "#f59e0b"]},
+    4: {key: "PLATINUM", te: "ప్లాటినం", badge: "★", text: "#eafffb", muted: "#9fd6cd", accent: "#a7f3e4", thank: "#c9fff4", ribbon: "#10302b", ribbonY: 1859, name: ["#5eead4", "#ffffff", "#99f6e4", "#ffffff", "#2dd4bf"], conf: ["#ffffff", "#99f6e4", "#5eead4"]},
+    5: {key: "DIAMOND", te: "డైమండ్", badge: "★", text: "#e0f2fe", muted: "#93c5fd", accent: "#bae6fd", thank: "#bae6fd", ribbon: "#1e293b", ribbonY: 1834, name: ["#93c5fd", "#ffffff", "#a5f3fc", "#ffffff", "#60a5fa"], conf: ["#ffffff", "#a5f3fc", "#93c5fd"]},
+    6: {key: "KOHINOOR", te: "కోహినూర్", badge: "★", text: "#fde68a", muted: "#a8a29e", accent: "#fbbf24", thank: "#fbbf24", ribbon: "#3f2d05", ribbonY: 1852, name: ["#a16207", "#fde68a", "#f59e0b", "#fffbeb", "#b45309"], conf: ["#fbbf24", "#fde68a", "#ffffff"]}
   };
   // the words on the card, top to bottom (y = centre line on the 1080×1920 picture)
   function lines(c) {

@@ -31,7 +31,7 @@ button,a.b{flex:1;border:0;border-radius:14px;padding:14px 10px;font:800 16px 'B
 <script src="card-common.js"></script>
 <script>
 (function () {
-  var q = new URLSearchParams(location.search), c = {n: (q.get("n") || "").slice(0, 40), l: Math.min(5, Math.max(1, Number(q.get("l")) || 1)), o: Number(q.get("o")) || 0, d: (q.get("d") || "").slice(0, 12), up: q.get("up") === "1"};
+  var q = new URLSearchParams(location.search), c = {n: (q.get("n") || "").slice(0, 40), l: Math.min(6, Math.max(1, Number(q.get("l")) || 1)), o: Number(q.get("o")) || 0, d: (q.get("d") || "").slice(0, 12), up: q.get("up") === "1"};
   document.title = "A to Z — " + (c.n ? c.n + " గారికి " : "") + "ధన్యవాదాలు";
   var img = new Image(); img.crossOrigin = "anonymous"; img.src = c.l + ".jpg";
   var fonts = (document.fonts && document.fonts.load) ? Promise.all([document.fonts.load("800 60px 'Baloo Tammudu 2'"), document.fonts.load("400 60px 'Great Vibes'")]) : Promise.resolve();
