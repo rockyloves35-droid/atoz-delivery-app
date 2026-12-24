@@ -5,28 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>A to Z Delivery</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#2e7d32">
-  <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-      background-color: #ffffff;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-  </style>
+  <meta name="theme-color" content="#0d1a24">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0d1a24}iframe#app{position:fixed;inset:0;width:100%;height:100%;border:0}
+#op{position:fixed;inset:0;z-index:10;background:#0d1a24;transition:opacity .25s;display:flex;align-items:center;justify-content:center}#op img{width:112px;height:112px;border-radius:26px}#op video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}#op div{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:#e9e2cd;font:500 16px/1.6 'Noto Sans Telugu',system-ui,sans-serif}#op div i{display:block;width:150px;height:3px;border-radius:3px;margin:12px auto 0;background:linear-gradient(90deg,#24404f 0 35%,#e0a820 50%,#24404f 65%);background-size:300% 100%;animation:op 1.4s linear infinite}@keyframes op{from{background-position:100% 0}to{background-position:-50% 0}}</style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbxfVM8NP_aWou1XeTVaCUA6eGPmo7PlNoIGcLyT9WzqUGeCmJPnneSNZt3MXgM4UePq/exec" 
-        style="width: 100%; height: 100%; border: none;" 
-        allow="geolocation; camera" 
-        sandbox="allow-scripts allow-same-origin allow-forms allow-popups">
-</iframe>
+<div id="op"><img src="icon-192.png" alt="A to Z Delivery"><video id="opV" muted playsinline autoplay preload="auto" src="img/x_logo.mp4"></video><div>తెరుస్తున్నాం<i></i></div></div>
+<iframe id="app" allow="geolocation *; microphone *; camera *; clipboard-read *; clipboard-write *; autoplay *"></iframe>
+<script>
+(function () {   // లోగో వీడియో ముందు, పేజీ సిద్ధం కాగానే వీడియో పూర్తయ్యాక తీసేస్తుంది (R15)
+  var U = "https://script.google.com/macros/s/AKfycbxfVM8NP_aWou1XeTVaCUA6eGPmo7PlNoIGcLyT9WzqUGeCmJPnneSNZt3MXgM4UePq/exec", o = document.getElementById("op"), v = document.getElementById("opV"), t0 = Date.now(), end = 0, ok = false, gone = false;
+  function hide() { if (gone) return; var w = Math.max(end, t0 + 900) - Date.now(); if (w > 0) return setTimeout(hide, w); gone = true; o.style.opacity = 0; setTimeout(function () { o.remove(); }, 300); }
+  v.addEventListener("playing", function () { if (!end) { v.style.opacity = 1; end = Date.now() + Math.min(4, (v.duration || 2.7) - v.currentTime) * 1000; } }); try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  window.addEventListener("message", function (e) { if (e.data && e.data.atoz === "ready") hide(); });
+  document.getElementById("app").src = U + (location.search ? location.search + "&" : "?") + "sp=1"; setTimeout(function () { end = 0; hide(); }, 14000);
+})();
+</script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js');
