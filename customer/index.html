@@ -27,4 +27,22 @@ var NY = (function () {
   window.addEventListener("message", function (e) { if (!e.data) return; if (NY && e.data.atoz === "ny") NY.name(e.data.name); if (e.data.atoz === "ready") { if (NY) NY.ready(hide); else hide(); } });
   document.getElementById("app").src = U + (location.search ? location.search + "&" : "?") + "sp=1"; setTimeout(function () { end = 0; hide(); }, 14000);
 })();
+</script><style>#tr{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;background:#4a0b2b}#tr[hidden]{display:none}</style>
+<script>
+// నగల ట్రయల్: యాప్‌లో "ట్రయల్" నొక్కితే ఇక్కడ తెరుచుకుంటుంది. ఒకసారి తీసిన ఫోటో మూసేవరకు ఇక్కడే ఉంటుంది, తర్వాతి నగకి మళ్లీ తీయక్కర్లేదు
+(function () {
+  var f = null, src = null, org = "", last = null, up = false, open = false;
+  function send() { if (up && last) f.contentWindow.postMessage(last, location.origin); }
+  function show() { if (!f) { f = document.createElement("iframe"); f.id = "tr"; f.title = "నగల ట్రయల్"; f.allow = "camera"; f.src = "../trial/?app=1"; document.body.appendChild(f); } f.hidden = false; if (!open) { open = true; try { history.pushState({tr: 1}, ""); } catch (e) {} } send(); }
+  function shut(back) { if (!open) return; open = false; f.hidden = true; if (up) f.contentWindow.postMessage({atoz: "trial-off"}, location.origin); if (back) try { history.back(); } catch (e) {} }
+  window.addEventListener("popstate", function () { shut(false); });
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || typeof d.atoz !== "string") return;
+    if (d.atoz === "trial" && /^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)) { src = e.source; org = e.origin; last = {atoz: "trial-items", id: String(d.id || ""), items: d.items}; src.postMessage({atoz: "trial-ok"}, org); show(); return; }
+    if (!f || e.source !== f.contentWindow || e.origin !== location.origin) return;
+    if (d.atoz === "trial-ready") { up = true; send(); }
+    if (d.atoz === "trial-cart" && src) src.postMessage({atoz: "trial-cart", id: String(d.id || "")}, org);
+    if (d.atoz === "trial-close") { shut(true); if (d.cart && src) src.postMessage({atoz: "trial-go"}, org); }
+  });
+})();
 </script></body></html>
